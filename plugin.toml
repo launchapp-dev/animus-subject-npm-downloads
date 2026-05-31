@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-npm-downloads"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "npm package download counts subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-npm-downloads"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "npm.download/list",
+  "npm.download/get",
+  "npm.download/schema",
+  "health/check",
+]
+subject_kinds = ["npm.download"]
+
+[[env]]
+key = "NPM_DOWNLOADS_API_URL"
+description = "Optional npm downloads API base URL. Defaults to https://api.npmjs.org/downloads."
+required = false
+
+[[env]]
+key = "NPM_DOWNLOADS_PACKAGES"
+description = "Optional comma-separated package names. Defaults to react,typescript,@types/node,next,vue."
+required = false
+
+[[env]]
+key = "NPM_DOWNLOADS_PERIOD"
+description = "Optional period: last-day, last-week, last-month, last-year, YYYY-MM-DD, or YYYY-MM-DD:YYYY-MM-DD. Defaults to last-week."
+required = false
+
+[[env]]
+key = "NPM_DOWNLOADS_MIN_DOWNLOADS"
+description = "Optional local minimum download-count filter."
+required = false
+
+[[env]]
+key = "NPM_DOWNLOADS_MAX_DOWNLOADS"
+description = "Optional local maximum download-count filter."
+required = false
+
+[[env]]
+key = "NPM_DOWNLOADS_LOCAL_QUERY"
+description = "Optional local text query applied to download records after fetch."
+required = false
+
+[[env]]
+key = "NPM_DOWNLOADS_LIMIT"
+description = "Optional maximum package count from 1 to 50. Defaults to 10."
+required = false
